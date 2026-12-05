@@ -1,0 +1,33 @@
+.mp-page { max-width: 900px; margin: auto; padding: 24px clamp(14px, 4vw, 32px) 56px; }
+.mp-hero { padding: clamp(18px, 4vw, 34px); border: 1px solid #e0def3; border-radius: 20px; background: #f0effb; }
+.mp-topline, .mp-week-header, .mp-stat-label { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.mp-topline { align-items: baseline; flex-wrap: wrap; }
+.mp-hero h1 { font-size: clamp(38px, 7vw, 60px); margin-top: 8px; }
+.mp-hero > p { color: var(--ink-soft); margin: 10px 0 18px; }
+.mp-demo, .mp-status { display: inline-block; flex-shrink: 0; padding: 3px 10px; border-radius: 100px; background: #e7e5f5; color: var(--brand-ink); font-size: .85rem; font-weight: 650; }
+.mp-profile { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 650; }
+.mp-profile select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid #bbb8d2; border-radius: 8px; padding: 7px 8px; }
+.mp-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 30px; }
+.mp-stat, .mp-week { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.mp-stat-label { align-items: baseline; }
+.mp-stat-label strong { color: var(--brand-ink); font-size: 1.35rem; white-space: nowrap; }
+.mp-stat progress { width: 100%; accent-color: var(--brand); margin-top: 10px; }
+.mp-stat p, .mp-empty { color: var(--ink-soft); margin: 7px 0 0; font-size: .9rem; }
+.mp-weeks { display: grid; gap: 12px; margin-top: 14px; }
+.mp-week h3 { font-size: 1.3rem; }
+.mp-status { background: #edece8; color: #4c4b46; }
+.mp-completed { background: #e4f3e9; color: #235d3c; }
+.mp-scores { display: flex; gap: 24px; margin: 12px 0; }
+.mp-scores div { display: flex; align-items: baseline; gap: 6px; }
+.mp-scores dt { color: var(--ink-soft); }
+.mp-scores dd { margin: 0; color: var(--brand-ink); font-weight: 750; }
+.mp-week summary { width: fit-content; color: var(--brand); font-weight: 650; cursor: pointer; }
+.mp-page :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.mp-attempts { list-style: none; margin: 8px 0 0; padding: 0; }
+.mp-attempts li { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.mp-attempts li span { color: var(--ink-soft); }
+.mp-attempts li strong { color: var(--brand-ink); }
+@media (max-width: 560px) {
+  .mp-overview { grid-template-columns: 1fr; }
+  .mp-week-header { flex-wrap: wrap; }
+}

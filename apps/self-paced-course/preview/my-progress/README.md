@@ -17,9 +17,11 @@ npm run dev
 
 Open http://localhost:5173/preview/my-progress/ (or use the port Vite prints).
 There is no API server or login to configure. All weeks, profiles, and scores
-are synthetic. The preview uses a separate Vite HTML entry that is served only
-by the dev server; the default production build does not include it. Do not
-publish it to Squarespace or point it at production data.
+are synthetic. The build includes a separate HTML entry at
+`/preview/my-progress/`. It does not change the main app, existing quiz
+routes, or Sheets. The preview is marked noindex, but its direct URL is not an
+authentication boundary. Embed it only on a separate restricted Squarespace
+test page, and don't send any actual Squarespace member identifier to it.
 
 Before connecting real scores, confirm how the backend will verify an active
 student's identity and enrollment. A Squarespace member ID is a lookup key,

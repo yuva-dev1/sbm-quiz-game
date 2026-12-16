@@ -36,3 +36,22 @@ external app to verify a member session. The snippet only renders the quiz for
 `authenticated` visitors and the Profiles lookup confirms the id is a real
 member, but a determined person could still submit as someone else. Fine for a
 weekly self-check; not for high-stakes grading.
+
+## My Progress page
+
+One member-only page shows each student their scores across every published
+week: best score (the headline), attempt count, latest score and dated attempt
+history. It reads the same `Attempts` tab the quiz embeds write to. Nothing
+new is stored and the quiz pages are unchanged.
+
+1. In the course, add a page (e.g. "My Progress") that only members can open.
+2. Add a **Code Block** and paste
+   [`squarespace-progress-embed-snippet.html`](./squarespace-progress-embed-snippet.html).
+   Set `COURSE_APP` as for the quiz snippet.
+
+Flow: `SiteUserInfo` cookie → iframe `COURSE_APP/progress?sid=<siteUserId>` →
+`GET /api/progress?sid=` → `resolveMember` → published weeks with a quiz plus
+that member's attempts → `server/progress.js`'s `buildStudentProgress`.
+Only week number/title/open state leave the server, never quiz answers. The
+same `sid` caveat below applies. It shows nothing the student couldn't
+already see on each quiz page.

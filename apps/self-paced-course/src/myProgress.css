@@ -17,7 +17,7 @@
 .mp-week h3 { font-size: 1.3rem; }
 .mp-status { background: #edece8; color: #4c4b46; }
 .mp-completed { background: #e4f3e9; color: #235d3c; }
-.mp-scores { display: flex; gap: 24px; margin: 12px 0; }
+.mp-scores { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
 .mp-scores div { display: flex; align-items: baseline; gap: 6px; }
 .mp-scores dt { color: var(--ink-soft); }
 .mp-scores dd { margin: 0; color: var(--brand-ink); font-weight: 750; }
@@ -31,3 +31,7 @@
   .mp-overview { grid-template-columns: 1fr; }
   .mp-week-header { flex-wrap: wrap; }
 }
+.mp-scores .mp-best dd { font-size: 1.25rem; }
+.mp-best-tag { margin-left: 8px; padding: 1px 7px; border-radius: 100px; background: #e4f3e9; color: #235d3c; font-size: .72rem; font-weight: 700; vertical-align: 2px; }
+/* Embedded in an <iframe> on the Squarespace "My Progress" page — blend in. */
+body:has(.mp-embed) { background: transparent; }

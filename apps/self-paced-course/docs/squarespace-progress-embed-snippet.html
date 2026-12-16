@@ -1,0 +1,58 @@
+<!--
+  Srimad Bhagavatam Self-Paced Course — "My Progress" embed.
+  Paste this whole block into a Squarespace Code Block on the "My Progress" page
+  (a member-only page inside the course). Nothing to configure except COURSE_APP.
+
+  Squarespace does not run Code Blocks in the page editor, so you'll see a
+  placeholder there. Check the real page on the published site while signed in
+  as a course member.
+-->
+<div id="sbm-progress"></div>
+
+<style>
+  #sbm-progress { max-width: 940px; margin: 0 auto; }
+  #sbm-progress iframe { width: 100%; border: 0; display: block; min-height: 420px; transition: height .15s ease; }
+  #sbm-progress .sbm-note {
+    max-width: 480px; margin: 24px auto; padding: 16px 18px; border-radius: 10px;
+    background: #f4f2ec; color: #5d6270; font-size: 15px; text-align: center;
+  }
+</style>
+
+<script>
+  (function () {
+    // Once the DNS record is live, use: https://quiz.srimadbhagavatamcourse.org
+    var COURSE_APP = 'https://bhagavatham-self-paced-course-876193044983.us-central1.run.app';
+
+    var mount = document.getElementById('sbm-progress');
+
+    function getCookie(name) {
+      var m = document.cookie.split(';').map(function (c) { return c.trim(); })
+        .find(function (c) { return c.indexOf(name + '=') === 0; });
+      return m ? decodeURIComponent(m.slice(name.length + 1)) : null;
+    }
+
+    var info = {};
+    try { info = JSON.parse(getCookie('SiteUserInfo') || '{}'); } catch (e) {}
+
+    if (!info.authenticated || !info.siteUserId) {
+      var inEditor = window.self !== window.top;
+      mount.innerHTML = '<div class="sbm-note">' + (inEditor
+        ? 'My Progress renders here for signed-in students on the published page.'
+        : 'Please sign in to the course to see your progress.') + '</div>';
+      return;
+    }
+
+    var iframe = document.createElement('iframe');
+    iframe.src = COURSE_APP + '/progress?sid=' + encodeURIComponent(info.siteUserId);
+    iframe.title = 'My Progress';
+    iframe.setAttribute('scrolling', 'no');
+    mount.appendChild(iframe);
+
+    window.addEventListener('message', function (e) {
+      if (COURSE_APP.indexOf(e.origin) !== 0) return;
+      if (e.data && e.data.type === 'sbm-progress-height' && e.data.height) {
+        iframe.style.height = (e.data.height + 24) + 'px';
+      }
+    });
+  })();
+</script>

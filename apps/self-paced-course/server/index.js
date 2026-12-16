@@ -25,6 +25,7 @@ import { gradeQuiz } from './grading.js';
 import { describeWindowState, isAcceptingResponses } from './schedule.js';
 import { normalizeGeneratedQuestions, toStudentQuestion } from './generatedQuestions.js';
 import { listAttemptsNewestFirst, summarizeAttempts } from './attemptsSummary.js';
+import { buildStudentProgress } from './progress.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, '..', 'dist');
@@ -300,6 +301,50 @@ app.post('/api/q/:n/submit', async (req, res) => {
   } catch (error) {
     console.error('submit quiz error:', error);
     res.status(502).json({ error: 'Could not save your quiz right now. Please try again.' });
+  }
+});
+
+// ------------------------------------------------- My Progress (Squarespace-embedded)
+
+// One student's scores across every published week, for the "My Progress"
+// page. Read-only, identified the same way as the quiz embed (?sid=), and
+// shows nothing a student can't already see on each week's quiz page.
+app.get('/api/progress', async (req, res) => {
+  const sid = String(req.query.sid || '').trim();
+  if (!sid) {
+    res.status(401).json({ error: 'Open My Progress from the course site so we know who you are.' });
+    return;
+  }
+  let member;
+  try {
+    member = await resolveMember(sid);
+  } catch (error) {
+    console.error('resolveMember error:', error);
+    res.status(502).json({ error: 'Could not verify your course sign-in. Please try again.' });
+    return;
+  }
+  if (!member) {
+    res.status(403).json({ error: 'We could not find your course account. Make sure you are signed in to the course site.' });
+    return;
+  }
+
+  try {
+    const [weeksResult, attemptsResult] = await Promise.all([
+      listWeeksForHost(),
+      listAttempts(member.siteUserId)
+    ]);
+    if (!weeksResult.ok || !attemptsResult.ok) {
+      res.status(502).json({ error: 'Could not load your progress right now. Please try again.' });
+      return;
+    }
+    const weeks = (weeksResult.weeks || []).map(hydrateWeek);
+    res.json({
+      firstName: member.firstName || '',
+      ...buildStudentProgress(weeks, attemptsResult.attempts, (w) => isAcceptingResponses(w))
+    });
+  } catch (error) {
+    console.error('progress error:', error);
+    res.status(502).json({ error: 'Could not reach the course sheet. Please try again.' });
   }
 });
 

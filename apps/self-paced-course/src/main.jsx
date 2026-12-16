@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './styles.css';
 import { FullPageLoader, RequireHost, SessionProvider, useSession } from './session.jsx';
 import TakeQuiz from './TakeQuiz.jsx';
+import MyProgress from './MyProgress.jsx';
 import HostLogin from './host/HostLogin.jsx';
 import HostWeeks from './host/HostWeeks.jsx';
 import HostWeekEditor from './host/HostWeekEditor.jsx';
@@ -18,6 +19,8 @@ function App() {
       {/* Student-facing quiz — embedded from the Squarespace course page,
           identified by the ?sid= param. No login. */}
       <Route path="/q/:n" element={<TakeQuiz />} />
+      {/* Student "My Progress" — every week's scores, same ?sid= identity. */}
+      <Route path="/progress" element={<MyProgress />} />
 
       <Route path="/host/login" element={host ? <Navigate to="/host" replace /> : <HostLogin />} />
       <Route path="/host" element={<RequireHost><HostWeeks /></RequireHost>} />

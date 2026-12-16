@@ -3,8 +3,13 @@
 Adapted from the student overview and Results view introduced in PR #51. The
 preview combines weekly completion, latest and best scores, and expandable,
 dated attempts in one responsive view. Switch the sample profile to see a
-student who has not attempted a quiz. The average uses the latest score for
+student who has not attempted a quiz. The average uses the best score for
 each attempted week; it is not an official course grade.
+
+The layout is the shared `src/ProgressView.jsx`, and the summary is the shared
+`server/progress.js`. The real, data-backed page is `/progress?sid=` (see
+`docs/squarespace-quiz-embed.md` → "My Progress page"). This preview only feeds
+it synthetic data.
 
 Run from the repository root:
 

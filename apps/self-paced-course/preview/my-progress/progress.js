@@ -1,10 +1,12 @@
+export { summarizeProgress } from '../../server/progress.js';
+
 export const weeks = [
-  { number: 1, title: 'Introduction to Srimad Bhagavatam' },
-  { number: 2, title: 'The questions of the sages' },
-  { number: 3, title: 'The path of devotion' },
-  { number: 4, title: 'Remembering Bhagavan' },
-  { number: 5, title: 'Lessons from the devotees' },
-  { number: 6, title: 'Putting the teachings into practice' }
+  { number: 1, title: 'Introduction to Srimad Bhagavatam', open: true },
+  { number: 2, title: 'The questions of the sages', open: true },
+  { number: 3, title: 'The path of devotion', open: true },
+  { number: 4, title: 'Remembering Bhagavan', open: true },
+  { number: 5, title: 'Lessons from the devotees', open: false },
+  { number: 6, title: 'Putting the teachings into practice', open: true }
 ];
 
 export const demoAttempts = [
@@ -17,33 +19,4 @@ export const demoAttempts = [
 
 export function getDemoAttempts(member) {
   return member === 'demo-new' ? [] : demoAttempts;
-}
-
-export function summarizeProgress(courseWeeks, attempts) {
-  const history = new Map();
-  for (const attempt of attempts) {
-    const weekHistory = history.get(attempt.week) || [];
-    weekHistory.push({ ...attempt, percentage: Math.round(100 * attempt.correct / attempt.total) });
-    history.set(attempt.week, weekHistory);
-  }
-
-  // Mirror the original CourseHome/Results layout, with latest and best
-  // kept separately so a lower-scoring retake is visible.
-  const rows = courseWeeks.map((week) => {
-    const attempts = (history.get(week.number) || []).sort((a, b) =>
-      b.date.localeCompare(a.date)
-    );
-    return {
-      ...week,
-      attempts,
-      latest: attempts[0]?.percentage ?? null,
-      best: attempts.length ? Math.max(...attempts.map(({ percentage }) => percentage)) : null
-    };
-  });
-  const completed = rows.filter((row) => row.attempts.length);
-  const average = completed.length
-    ? Math.round(completed.reduce((sum, row) => sum + row.latest, 0) / completed.length)
-    : null;
-
-  return { rows, completed: completed.length, total: rows.length, average };
 }
